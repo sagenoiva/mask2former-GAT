@@ -1,0 +1,178 @@
+包含第12类的图像列表 (共35张)
+================================================================================
+
+1. HS15_175.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_175.tif
+   第12类像素数: 1,236
+   图像尺寸: (512, 512)
+
+2. HS15_176.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_176.tif
+   第12类像素数: 1,469
+   图像尺寸: (512, 512)
+
+3. HS15_177.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_177.tif
+   第12类像素数: 233
+   图像尺寸: (512, 512)
+
+4. HS15_199.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_199.tif
+   第12类像素数: 1,688
+   图像尺寸: (512, 512)
+
+5. HS15_200.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_200.tif
+   第12类像素数: 1,921
+   图像尺寸: (512, 512)
+
+6. HS15_223.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_223.tif
+   第12类像素数: 452
+   图像尺寸: (512, 512)
+
+7. HS15_224.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS15_224.tif
+   第12类像素数: 452
+   图像尺寸: (512, 512)
+
+8. HS16_175.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS16_175.tif
+   第12类像素数: 1,236
+   图像尺寸: (512, 512)
+
+9. HS16_177.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS16_177.tif
+   第12类像素数: 233
+   图像尺寸: (512, 512)
+
+10. HS16_200.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS16_200.tif
+   第12类像素数: 1,921
+   图像尺寸: (512, 512)
+
+11. HS16_201.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS16_201.tif
+   第12类像素数: 233
+   图像尺寸: (512, 512)
+
+12. HS16_224.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS16_224.tif
+   第12类像素数: 452
+   图像尺寸: (512, 512)
+
+13. HS18_175.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_175.tif
+   第12类像素数: 1,236
+   图像尺寸: (512, 512)
+
+14. HS18_176.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_176.tif
+   第12类像素数: 1,469
+   图像尺寸: (512, 512)
+
+15. HS18_177.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_177.tif
+   第12类像素数: 233
+   图像尺寸: (512, 512)
+
+16. HS18_199.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_199.tif
+   第12类像素数: 1,688
+   图像尺寸: (512, 512)
+
+17. HS18_200.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_200.tif
+   第12类像素数: 1,921
+   图像尺寸: (512, 512)
+
+18. HS18_201.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_201.tif
+   第12类像素数: 233
+   图像尺寸: (512, 512)
+
+19. HS18_223.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_223.tif
+   第12类像素数: 452
+   图像尺寸: (512, 512)
+
+20. HS18_224.tif
+   路径: F:\桌面\OpenWUSU512\train\images\HS18_224.tif
+   第12类像素数: 452
+   图像尺寸: (512, 512)
+
+21. JA15_135.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA15_135.tif
+   第12类像素数: 4,260
+   图像尺寸: (512, 512)
+
+22. JA15_137.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA15_137.tif
+   第12类像素数: 2,211
+   图像尺寸: (512, 512)
+
+23. JA15_162.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA15_162.tif
+   第12类像素数: 4,260
+   图像尺寸: (512, 512)
+
+24. JA15_163.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA15_163.tif
+   第12类像素数: 6,471
+   图像尺寸: (512, 512)
+
+25. JA18_105.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_105.tif
+   第12类像素数: 4,753
+   图像尺寸: (512, 512)
+
+26. JA18_106.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_106.tif
+   第12类像素数: 11,839
+   图像尺寸: (512, 512)
+
+27. JA18_107.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_107.tif
+   第12类像素数: 7,086
+   图像尺寸: (512, 512)
+
+28. JA18_132.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_132.tif
+   第12类像素数: 7,208
+   图像尺寸: (512, 512)
+
+29. JA18_133.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_133.tif
+   第12类像素数: 7,914
+   图像尺寸: (512, 512)
+
+30. JA18_134.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_134.tif
+   第12类像素数: 706
+   图像尺寸: (512, 512)
+
+31. JA18_159.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_159.tif
+   第12类像素数: 2,455
+   图像尺寸: (512, 512)
+
+32. JA18_160.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_160.tif
+   第12类像素数: 2,455
+   图像尺寸: (512, 512)
+
+33. JA18_52.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_52.tif
+   第12类像素数: 500
+   图像尺寸: (512, 512)
+
+34. JA18_79.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_79.tif
+   第12类像素数: 6,880
+   图像尺寸: (512, 512)
+
+35. JA18_80.tif
+   路径: F:\桌面\OpenWUSU512\train\images\JA18_80.tif
+   第12类像素数: 11,100
+   图像尺寸: (512, 512)
+

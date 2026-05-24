@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+
+# Workspace
+workspace/
+
+# Model checkpoints (too large for GitHub)
+*.pth
+task1/checkpoints/
+
+# Training outputs
+*.png
+training_config.json
