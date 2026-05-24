@@ -6,8 +6,6 @@ __pycache__/
 # IDE
 .idea/
 
-# Workspace
-workspace/
 
 # Model checkpoints (too large for GitHub)
 *.pth
