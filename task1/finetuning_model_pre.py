@@ -14,7 +14,7 @@ print("Mask2Former 遥感图像分割预测")
 print("=" * 50)
 
 image_path = r"F:\桌面\OpenWUSU512\images\HS15_0.tif"
-model_path = r"/task1\checkpoints\best_model.pth"
+model_path = r"E:\code_python\orbook\mask2former\task1\checkpoints\best_model.pth"
 pretrained_model_path = r"C:\Users\MECHREV\.cache\huggingface\hub\models--facebook--mask2former-swin-base-ade-semantic\snapshots\23a817b665ef6eb6943f7e3bfa3355b6e9ee6995"
 num_classes = 13
 

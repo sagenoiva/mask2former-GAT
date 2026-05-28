@@ -125,65 +125,6 @@ class Mask2FormerToModel1Pipeline(nn.Module):
         self.mask_head.load_state_dict(mask_head_state, strict=False)
         print(f"MaskHead 权重加载完成，匹配 {len(matched_keys)} 个键")
 
-    def postprocess_masks(
-        self, mask_logits: torch.Tensor
-    ) -> list:
-        """
-        对 MaskHead 输出的原始掩码 logits 进行后处理:
-          1. Sigmoid 二值化
-          2. 过滤面积过小的掩码
-          3. 限制每张图最大掩码数
-
-        Args:
-            mask_logits: [batch, num_queries, H/4, W/4] MaskHead 原始输出
-
-        Returns:
-            masks_list: List[Tensor[num_obj_i, H, W]] - 每个样本的掩码列表
-        """
-        batch_size = mask_logits.shape[0]
-        masks_list = []
-
-        for b in range(batch_size):
-            # sigmoid 得到概率
-            masks_prob = torch.sigmoid(mask_logits[b])  # [num_queries, H/4, W/4]
-
-            # 二值化
-            binary_masks = (masks_prob > self.mask_threshold).float()  # [num_queries, H/4, W/4]
-
-            # 过滤面积过小的掩码
-            valid_indices = []
-            for i in range(binary_masks.shape[0]):
-                pixel_count = binary_masks[i].sum().item()
-                if pixel_count >= self.min_mask_pixels:
-                    valid_indices.append(i)
-
-            if len(valid_indices) == 0:
-                # 如果没有有效掩码，保留置信度最高的一个
-                max_area_idx = binary_masks.sum(dim=(1, 2)).argmax().item()
-                valid_indices = [max_area_idx]
-
-            # 按面积排序，取最大的 max_masks_per_image 个
-            valid_indices = sorted(
-                valid_indices,
-                key=lambda i: binary_masks[i].sum().item(),
-                reverse=True
-            )[:self.max_masks_per_image]
-
-            # 提取有效掩码，使用概率值而非二值（保留软掩码信息）
-            valid_masks = masks_prob[valid_indices]  # [num_obj, H/4, W/4]
-
-            # 上采样到原始分辨率 (512x512) 以匹配 model1 输入
-            # 使用 nearest 保持掩码边界的清晰性
-            valid_masks = nn.functional.interpolate(
-                valid_masks.unsqueeze(0),  # [1, num_obj, H/4, W/4]
-                size=(512, 512),
-                mode='nearest'
-            ).squeeze(0)  # [num_obj, 512, 512]
-
-            masks_list.append(valid_masks)
-
-        return masks_list
-
     def forward(self, pixel_values: torch.Tensor):
         """
         端到端前向传播
@@ -195,18 +136,12 @@ class Mask2FormerToModel1Pipeline(nn.Module):
             class_predictions: [total_objects, num_class] 分类预测
             masks_list: List[Tensor[num_obj_i, 512, 512]] 掩码列表
         """
-        # === Step 1: MaskHead 提取掩码 ===
         with torch.set_grad_enabled(not any(p.requires_grad for p in self.mask_head.parameters())):
             mask_output = self.mask_head(pixel_values)
-            mask_logits = mask_output[0] if isinstance(mask_output, tuple) else mask_output
 
-        # === Step 2: 掩码后处理 ===
-        masks_list = self.postprocess_masks(mask_logits)
+        class_predictions,masks = self.classifier(pixel_values, mask_output)  # [total_objects, num_class]
 
-        # === Step 3: FullModule1 分类 ===
-        class_predictions = self.classifier(pixel_values, masks_list)  # [total_objects, num_class]
-
-        return class_predictions, masks_list
+        return class_predictions, masks
 
 
 def load_tif_image(image_path: str) -> torch.Tensor:
@@ -220,12 +155,6 @@ def load_tif_image(image_path: str) -> torch.Tensor:
 
     return torch.from_numpy(image)
 
-
-def custom_collate_fn(batch):
-    """处理变长对象数量的 collate 函数"""
-    images, masks, class_labels = zip(*batch)
-    images = torch.stack(images, dim=0)
-    return images, list(masks), list(class_labels)
 
 
 # ======================== 推理模式 ========================
@@ -315,7 +244,6 @@ def train(
 
     pipeline.to(device)
 
-    # 只在数据尚未划分时执行分割，避免每次训练覆盖已有划分
     root_path = Path(root_dir)
     if not (root_path / 'train' / 'images').exists() or not any((root_path / 'train' / 'images').iterdir()):
         print("数据尚未划分，执行 train/val/test 分割...")
@@ -334,7 +262,6 @@ def train(
         num_workers=4,
         pin_memory=True,
         drop_last=True,
-        collate_fn=custom_collate_fn,
     )
 
     val_loader = torch.utils.data.DataLoader(
@@ -343,7 +270,6 @@ def train(
         shuffle=False,
         num_workers=4,
         pin_memory=True,
-        collate_fn=custom_collate_fn,
     )
 
     # 优化器（只训练非冻结参数）
@@ -491,10 +417,10 @@ def demo_single_image():
     with torch.no_grad():
         class_preds, masks = pipeline(dummy_input)
 
-    pred_classes = torch.argmax(class_preds, dim=1)
+    pred_classes = torch.argmax(class_preds, dim=-1)  # [1, 100, 13] -> [1, 100]
 
     print(f"输入形状: {dummy_input.shape}")
-    print(f"检测到 {len(masks[0])} 个对象")
+    print(f"检测到 {pred_classes.shape[1]} 个对象")
     print(f"预测类别: {pred_classes.cpu().numpy()}")
     print(f"分类输出形状: {class_preds.shape}")
 

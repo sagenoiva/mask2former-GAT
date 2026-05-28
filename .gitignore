@@ -14,3 +14,5 @@ task1/checkpoints/
 # Training outputs
 *.png
 training_config.json
+
+caogao.py

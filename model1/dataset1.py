@@ -124,6 +124,9 @@ class RemoteSensingDataset(Dataset):
             if len(non_zero_vals) > 0:
                 class_labels[i] = non_zero_vals[0]
                 masks[i] = (label[i] == non_zero_vals[0]).astype(np.float32)
+        # 二值 mask (0/1) 转为伪 logits: 1→10, 0→-10
+        # 通过 get_object 的 sigmoid+threshold(0.5) 后可还原为二值
+        masks = masks * 20 - 10
         mask_tensor = torch.from_numpy(masks)
         class_tensor = torch.from_numpy(class_labels)
         return image, mask_tensor, class_tensor

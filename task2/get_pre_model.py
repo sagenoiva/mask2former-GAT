@@ -76,10 +76,10 @@ class MaskHead(nn.Module):
 
         # 准备 Transformer Decoder 的输入
         # 扩展 queries 的 batch 维度 [100, 256] -> [Batch, 100, 256]
-        batch_size = pixel_values.shape[0]
         decoder_output=self.transformer(multi_scale_features=multi_scale_features,mask_features=mask_features)
 
         mask_queries_logits=decoder_output['masks_queries_logits']
+        print(type(mask_queries_logits),len(mask_queries_logits))
 
         return mask_queries_logits
 
